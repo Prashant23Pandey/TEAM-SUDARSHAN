@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DEVcation Delhi 2026 | Where Speed &amp; Code Converge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bc16fe",
+                        "accent-blue": "#00f2ff",
+                        "background-light": "#f8f5f8",
+                        "background-dark": "#1d0f23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(29, 15, 35, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(188, 22, 254, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(188, 22, 254, 0.5), 0 0 30px rgba(188, 22, 254, 0.2);
+        }
+        .circuit-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(188, 22, 254, 0.1) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+/* Delhi skyline overlay */
+.delhi-bg {
+    background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=1600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.06;
+}
+
+/* Monument glow */
+.monument-glow {
+    box-shadow: 0 0 20px rgba(0,242,255,0.2);
+}
+
+/* Neon border animation */
+@keyframes borderGlow {
+    0% { box-shadow: 0 0 5px #bc16fe; }
+    50% { box-shadow: 0 0 20px #00f2ff; }
+    100% { box-shadow: 0 0 5px #bc16fe; }
+}
+
+.glow-border {
+    animation: borderGlow 3s infinite;
+}
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<script>
+    // SET YOUR EVENT DATE HERE
+    const eventDate = new Date("March 30, 2026 09:00:00").getTime();
+
+    const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML = 
+                "<p class='text-2xl font-bold text-green-400'>🚀 Event Started!</p>";
+        }
+    }, 1000);
+</script>
+<!-- Sticky Navigation -->
+<nav class="fixed top-0 w-full z-50 px-6 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between glass px-6 py-3 rounded-xl border border-primary/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+<span class="text-xl font-black tracking-tighter uppercase">DEVcation <span class="text-primary">2026</span></span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#tracks">Tracks</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#timeline">Timeline</a>
+</div>
+<button class="bg-primary hover:bg-primary/80 text-white px-6 py-2 rounded-lg font-bold text-sm transition-all neon-glow">
+                Register Now
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen ... overflow-hidden">
+<!-- Countdown Timer -->
+<div class="mt-12 flex justify-center">
+    <div id="countdown" class="flex gap-6 text-center">
+
+        <div class="glass px-6 py-4 rounded-xl">
+            <p id="days" class="text-3xl font-bold text-primary">00</p>
+            <span class="text-xs text-slate-400">DAYS</span>
+        </div>
+
+        <div class="glass px-6 py-4 rounded-xl">
+            <p id="hours" class="text-3xl font-bold text-accent-blue">00</p>
+            <span class="text-xs text-slate-400">HOURS</span>
+        </div>
+
+        <div class="glass px-6 py-4 rounded-xl">
+            <p id="minutes" class="text-3xl font-bold text-pink-400">00</p>
+            <span class="text-xs text-slate-400">MIN</span>
+        </div>
+
+        <div class="glass px-6 py-4 rounded-xl">
+            <p id="seconds" class="text-3xl font-bold text-green-400">00</p>
+            <span class="text-xs text-slate-400">SEC</span>
+        </div>
+
+    </div>
+</div>
+
+    <!-- Delhi Background -->
+    <div class="absolute inset-0 delhi-bg"></div>
+
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(188,22,254,0.15),transparent_70%)]"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(188,22,254,0.15),transparent_70%)]"></div>
+<div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+<!-- Geometric Deer Placeholder -->
+<div class="mb-8 flex justify-center">
+<div class="w-48 h-48 relative opacity-80 filter drop-shadow-[0_0_10px_rgba(188,22,254,0.4)]">
+<img alt="Polygonal geometric deer icon with purple glowing lines" class="w-full h-full object-contain" data-alt="Polygonal geometric deer icon with purple glowing lines" src="https://static.vecteezy.com/system/resources/thumbnails/074/594/195/small/majestic-silhouette-of-a-deer-standing-proudly-in-a-misty-forest-landscape-vector.jpg"/>
+</div>
+</div>
+<!-- Floating Monuments -->
+<div class="absolute bottom-10 left-10 opacity-20 hidden md:block">
+    <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=400" class="w-32 floating"/>
+</div>
+<div class="absolute top-20 right-10 opacity-20 hidden md:block">
+    <img src="https://images.unsplash.com/photo-1609948543911-9cfa1c9c6c38?q=80&w=400" class="w-24 floating"/>
+</div>
+<h1 class="text-5xl md:text-8xl font-black tracking-tighter mb-4 text-transparent bg-clip-text bg-gradient-to-r from-white via-primary to-accent-blue">
+                DEVcation Delhi 2026
+            </h1>
+<p class="text-lg md:text-2xl font-light text-slate-300 mb-10 tracking-wide">
+                Where <span class="text-primary font-bold">Speed</span>, <span class="text-accent-blue font-bold">Skill</span>, and <span class="text-white font-bold">Code</span> Converge
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-white px-10 py-4 rounded-lg font-black text-lg neon-glow hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                    ENTER THE ARENA <span class="material-symbols-outlined">bolt</span>
+</button>
+<button class="glass border border-white/10 px-10 py-4 rounded-lg font-bold text-lg hover:bg-white/5 transition-colors">
+                    Watch Trailer
+                </button>
+</div>
+</div>
+</section>
+<!-- Dashboard Quick Stats -->
+<section class="py-12 -mt-20 relative z-20 px-6">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass p-8 rounded-2xl border-l-4 border-l-primary flex flex-col gap-2">
+<span class="text-slate-400 text-sm font-bold uppercase tracking-widest">Prize Pool</span>
+<div class="text-4xl font-black text-white">₹3,00,000<span class="text-primary">+</span></div>
+<p class="text-slate-400 text-xs">Cash prizes, hardware, and cloud credits</p>
+</div>
+<div class="glass p-8 rounded-2xl border-l-4 border-l-accent-blue flex flex-col gap-2">
+<span class="text-slate-400 text-sm font-bold uppercase tracking-widest">Registration Deadline</span>
+<div class="text-4xl font-black text-white uppercase">OCT 15</div>
+<p class="text-slate-400 text-xs">11:59 PM IST • Limited seats available</p>
+</div>
+<div class="glass p-8 rounded-2xl border-l-4 border-l-white flex flex-col gap-2">
+<span class="text-slate-400 text-sm font-bold uppercase tracking-widest">Participation</span>
+<div class="text-4xl font-black text-white">OPEN</div>
+<p class="text-slate-400 text-xs">Students, Professionals &amp; Enthusiasts</p>
+</div>
+</div>
+</section>
+<!-- Interactive Features Section -->
+<section class="py-24 px-6" id="features">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col gap-4 mb-16 text-center">
+<h2 class="text-4xl font-black">Interactive <span class="text-primary">Hub</span></h2>
+<p class="text-slate-400">Tools to help you build the future faster.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Idea Playground -->
+<div class="glass p-10 rounded-3xl flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<h3 class="text-2xl font-bold">Idea Playground</h3>
+</div>
+<p class="text-slate-400">Validate your project idea using our AI-driven feasibility engine.</p>
+<div class="relative">
+<textarea class="w-full bg-background-dark/50 border border-primary/20 rounded-xl p-4 text-white focus:ring-2 focus:ring-primary focus:border-transparent min-h-[120px]" placeholder="Describe your hackathon project idea in detail..."></textarea>
+</div>
+<button class="bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+                        Check Feasibility <span class="material-symbols-outlined text-sm">analytics</span>
+</button>
+</div>
+<!-- Team Builder -->
+<div class="glass p-10 rounded-3xl flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-xl bg-accent-blue/20 flex items-center justify-center text-accent-blue">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<h3 class="text-2xl font-bold">Team Builder</h3>
+</div>
+<p class="text-slate-400">Find your dream squad based on skills and interest.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold border border-primary/30">React</span>
+<span class="px-3 py-1 rounded-full bg-accent-blue/20 text-accent-blue text-xs font-bold border border-accent-blue/30">Python</span>
+<span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-bold border border-white/10">Solidity</span>
+<span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-bold border border-white/10">UI/UX</span>
+<span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-bold border border-white/10">Rust</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-gradient-to-tr from-primary to-accent-blue"></div>
+<div>
+<div class="text-sm font-bold">Aarav Sharma</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-tighter font-bold italic">Backend Heavy</div>
+</div>
+</div>
+<button class="text-accent-blue text-sm font-bold hover:underline">Match</button>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-gradient-to-tr from-accent-blue to-white"></div>
+<div>
+<div class="text-sm font-bold">Priya Verma</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-tighter font-bold italic">Design Guru</div>
+</div>
+</div>
+<button class="text-accent-blue text-sm font-bold hover:underline">Match</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Serget Corner -->
+<div class="mt-8 glass p-8 rounded-3xl border-dashed border-2 border-primary/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+<div class="flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500 animate-pulse text-sm">error</span>
+<h3 class="text-xl font-mono font-bold text-red-400">Serget's Corner</h3>
+</div>
+<p class="text-slate-500 text-sm font-mono italic">"Your project probably won't compile, tell me why I'm wrong."</p>
+</div>
+<div class="flex-1 max-w-lg w-full">
+<div class="flex gap-2">
+<input class="flex-1 bg-black/40 border border-white/10 rounded-lg px-4 py-2 text-primary font-mono text-sm placeholder:text-slate-700 focus:ring-1 focus:ring-primary" placeholder="Type your excuse here..." type="text"/>
+<button class="bg-red-900/40 text-red-500 px-4 py-2 rounded-lg font-mono text-sm border border-red-500/30 hover:bg-red-900/60">SEND</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tracks Section -->
+<section class="py-24 bg-black/20" id="tracks">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="text-4xl font-black mb-16 text-center">Innovation <span class="text-accent-blue">Tracks</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Track 1 -->
+<div class="glass p-8 rounded-2xl group hover:border-primary transition-all flex flex-col gap-6">
+<span class="material-symbols-outlined text-5xl text-primary group-hover:scale-110 transition-transform">neurology</span>
+<h3 class="text-xl font-bold">AI &amp; Machine Learning</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Build intelligent systems that redefine human-computer interaction and automation.</p>
+</div>
+<!-- Track 2 -->
+<div class="glass p-8 rounded-2xl group hover:border-accent-blue transition-all flex flex-col gap-6">
+<span class="material-symbols-outlined text-5xl text-accent-blue group-hover:scale-110 transition-transform">language</span>
+<h3 class="text-xl font-bold">Web 3.0 &amp; Decentralized</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Craft the future of the internet with blockchain, dApps, and distributed systems.</p>
+</div>
+<!-- Track 3 -->
+<div class="glass p-8 rounded-2xl group hover:border-green-400 transition-all flex flex-col gap-6">
+<span class="material-symbols-outlined text-5xl text-green-400 group-hover:scale-110 transition-transform">eco</span>
+<h3 class="text-xl font-bold">Sustainability &amp; Green-Tech</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Leverage technology to combat climate change and build a sustainable urban future.</p>
+</div>
+<!-- Track 4 -->
+<div class="glass p-8 rounded-2xl group hover:border-white transition-all flex flex-col gap-6">
+<span class="material-symbols-outlined text-5xl text-white group-hover:scale-110 transition-transform">rocket_launch</span>
+<h3 class="text-xl font-bold">Open Innovation</h3>
+<p class="text-slate-400 text-sm leading-relaxed">No boundaries. If it's disruptive and innovative, the arena is yours.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="py-24 px-6 overflow-hidden" id="timeline">
+<div class="max-w-7xl mx-auto">
+<h2 class="text-4xl font-black mb-20 text-center">The <span class="text-primary">Roadmap</span></h2>
+<div class="relative">
+<!-- Horizontal Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-1 bg-white/10 -translate-y-1/2 hidden md:block"></div>
+<div class="absolute top-1/2 left-0 w-1/3 h-1 bg-gradient-to-r from-primary to-accent-blue -translate-y-1/2 hidden md:block"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-12 rounded-full bg-primary flex items-center justify-center text-white neon-glow font-black border-4 border-background-dark">1</div>
+<h4 class="font-bold">Registration</h4>
+<p class="text-xs text-slate-500">Apply to join the arena. Selection starts now.</p>
+<span class="text-primary text-[10px] font-bold tracking-widest uppercase">Ongoing</span>
+</div>
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-black border-4 border-background-dark">2</div>
+<h4 class="font-bold">Build Phase</h4>
+<p class="text-xs text-slate-500">48 hours of intense coding and creation.</p>
+<span class="text-slate-500 text-[10px] font-bold tracking-widest uppercase">Nov 20-22</span>
+</div>
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-black border-4 border-background-dark">3</div>
+<h4 class="font-bold">Submission</h4>
+<p class="text-xs text-slate-500">Final push. Git push, documentation, and video demo.</p>
+<span class="text-slate-500 text-[10px] font-bold tracking-widest uppercase">Nov 22, 12PM</span>
+</div>
+<div class="flex flex-col items-center text-center gap-4">
+<div class="size-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-black border-4 border-background-dark">4</div>
+<h4 class="font-bold">Demo Day</h4>
+<p class="text-xs text-slate-500">The top 20 pitch to the industry experts.</p>
+<span class="text-slate-500 text-[10px] font-bold tracking-widest uppercase">Nov 23</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Dashboard -->
+<section class="py-24 px-6 bg-background-dark/80 border-y border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+<!-- Simulated Leaderboard -->
+<div class="flex-1 glass p-8 rounded-3xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-yellow-500">trophy</span> 
+                        Simulated Leaderboard
+                    </h3>
+<div class="flex items-center gap-2">
+<span class="size-2 bg-red-500 rounded-full animate-pulse"></span>
+<span class="text-[10px] font-bold text-slate-500 tracking-widest uppercase">Live Activity</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="text-slate-500 font-mono italic">01</span>
+<span class="font-bold">Team Cyber-Deer</span>
+</div>
+<span class="font-mono text-primary">2,450 pts</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="text-slate-500 font-mono italic">02</span>
+<span class="font-bold">Quantum Ninjas</span>
+</div>
+<span class="font-mono text-primary">2,310 pts</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl opacity-50">
+<div class="flex items-center gap-4">
+<span class="text-slate-500 font-mono italic">03</span>
+<span class="font-bold">Null Pointers</span>
+</div>
+<span class="font-mono text-primary">1,980 pts</span>
+</div>
+</div>
+</div>
+<!-- Live Feed -->
+<div class="w-full lg:w-96 glass p-8 rounded-3xl">
+<h3 class="text-xl font-bold mb-8">Activity Feed</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="min-w-[4px] bg-primary rounded-full"></div>
+<div>
+<p class="text-sm text-white">System: 500+ participants registered in Delhi.</p>
+<span class="text-[10px] text-slate-500">2 mins ago</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="min-w-[4px] bg-accent-blue rounded-full"></div>
+<div>
+<p class="text-sm text-white">New Sponsor: Azure cloud credits added to pool.</p>
+<span class="text-[10px] text-slate-500">15 mins ago</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="min-w-[4px] bg-slate-700 rounded-full"></div>
+<div>
+<p class="text-sm text-white">Announcement: UI Workshop live stream starting.</p>
+<span class="text-[10px] text-slate-500">1 hour ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-6 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+<div class="mb-12">
+<img alt="Geometric deer fully assembled with intense purple neon glow" class="w-64 h-64 object-contain filter drop-shadow-[0_0_20px_rgba(188,22,254,0.8)]" data-alt="Geometric deer fully assembled with intense purple neon glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-lyYEk-Ki3AtDpTrcyJvy6ckpoKyLcLte35J1srkko-lsAjscR7ay2tlkbUA4ZSN7qK33KCttz1-R_ZCnl7Xas2-0_AAKDK2XYiGlJCKJnlD5bzEaHwmCYrEGzh-7JbolN7B1Wy7IM96voZ-k-ePbbCWjfAhFc11Y1v71fOR0OsjIZF8Yvp86BpnbDKBiDcHyFdzOSQ6-bNZD1uSDVbeMm4ZBXU3IHCAB4Y1ALwxezrc6pEnr3aydT9Ne0rf_Yc254CncMtCMR3U"/>
+</div>
+<h2 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Ready to Enter the Arena?</h2>
+<p class="text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Join 1000+ developers in the heart of Delhi for the most intense 48 hours of your coding journey.
+            </p>
+<button class="bg-primary text-white px-12 py-5 rounded-xl font-black text-xl neon-glow hover:scale-110 transition-transform">
+                REGISTER FOR DEVcation 2026
+            </button>
+</div>
+</section>
+<!-- Cyber Deer + Delhi Monuments Section -->
+<section class="py-32 px-6 relative overflow-hidden bg-gradient-to-b from-background-dark via-[#14081c] to-black">
+
+    <!-- Animated Background Glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(188,22,254,0.2),transparent_60%)] animate-pulse"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+
+        <!-- LEFT: CYBER DEER -->
+        <div class="flex flex-col items-center justify-center text-center gap-6">
+
+            <div class="relative group"> 
+                    <img src="https://static.vecteezy.com/system/resources/thumbnails/074/594/195/small/majestic-silhouette-of-a-deer-standing-proudly-in-a-misty-forest-landscape-vector.jpg"
+    class="w-80 h-80 object-contain transition-transform duration-500 group-hover:scale-110 floating"
+/>
+
+                <!-- Glow ring -->
+                <div class="absolute inset-0 rounded-full blur-3xl bg-primary/30 opacity-40 group-hover:opacity-70 transition"></div>
+            </div>
+
+            <h3 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent-blue">
+                The Spirit of DEVcation
+            </h3>
+
+            <p class="text-slate-400 max-w-md">
+                The cyber deer represents speed, intelligence, and adaptability — just like every hacker entering the arena.
+            </p>
+
+        </div>
+
+        <!-- RIGHT: DELHI MONUMENTS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- India Gate -->
+            <div class="glass p-6 rounded-2xl hover:scale-105 transition group">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=800"
+                     class="w-full h-40 object-cover rounded-lg mb-4 grayscale group-hover:grayscale-0 transition"/>
+                <h4 class="font-bold text-lg text-primary">India Gate</h4>
+                <p class="text-xs text-slate-400">Symbol of pride & sacrifice.</p>
+            </div>
+
+            <!-- Red Fort -->
+            <div class="glass p-6 rounded-2xl hover:scale-105 transition group">
+                <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=800"
+                     class="w-full h-40 object-cover rounded-lg mb-4 grayscale group-hover:grayscale-0 transition"/>
+                <h4 class="font-bold text-lg text-accent-blue">Red Fort</h4>
+                <p class="text-xs text-slate-400">Historic power & legacy.</p>
+            </div>
+
+            <!-- Qutub Minar -->
+            <div class="glass p-6 rounded-2xl hover:scale-105 transition group">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=800&auto=format&fit=crop"
+                     class="w-full h-40 object-cover rounded-lg mb-4 grayscale group-hover:grayscale-0 transition"/>
+                <h4 class="font-bold text-lg text-green-400">Qutub Minar</h4>
+                <p class="text-xs text-slate-400">Engineering brilliance.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- Sponsors Section -->
+<section class="py-24 px-6 bg-black/40 border-y border-white/5">
+    <div class="max-w-7xl mx-auto text-center">
+
+        <h2 class="text-4xl font-black mb-16">
+            Powered By <span class="text-primary">Innovation</span>
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-10 items-center">
+
+            <div class="glass p-6 rounded-xl hover:scale-110 transition">
+                <p class="font-bold text-slate-400">AWS</p>
+            </div>
+
+            <div class="glass p-6 rounded-xl hover:scale-110 transition">
+                <p class="font-bold text-slate-400">Microsoft Azure</p>
+            </div>
+
+            <div class="glass p-6 rounded-xl hover:scale-110 transition">
+                <p class="font-bold text-slate-400">Google Cloud</p>
+            </div>
+
+            <div class="glass p-6 rounded-xl hover:scale-110 transition">
+                <p class="font-bold text-slate-400">Polygon</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section class="py-16 px-6 bg-black/30">
+    <div class="max-w-7xl mx-auto text-center">
+
+        <h3 class="text-2xl font-black mb-10">
+            Built in the Heart of <span class="text-primary">Delhi</span>
+        </h3>
+
+        <div class="flex gap-6 overflow-x-auto">
+
+            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=400" class="h-32 rounded-xl"/>
+            <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=800" class="h-32 rounded-xl"/>
+        
+
+        </div>
+
+    </div>
+</section>
+<!-- Footer -->
+<footer class="bg-black py-20 px-6 border-t border-white/5">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">terminal</span>
+<span class="text-2xl font-black tracking-tighter uppercase">DEVcation</span>
+</div>
+<p class="text-slate-500 max-w-sm mb-8">The premier hackathon event series bringing together the brightest minds to solve today's hardest problems.</p>
+<div class="flex gap-4">
+<a class="size-10 rounded-lg glass flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+<a class="size-10 rounded-lg glass flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="size-10 rounded-lg glass flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-slate-400">Navigation</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-white transition-colors" href="#">Experience</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Timeline</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Sponsorships</a></li>
+<li><a class="hover:text-white transition-colors" href="#">FAQs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-slate-400">Location</h4>
+<p class="text-slate-500 text-sm mb-4">India Habitat Centre, Lodhi Road, New Delhi, 110003</p>
+<div class="w-full h-32 bg-white/5 rounded-lg overflow-hidden grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all">
+<img alt="Stylized map showing New Delhi location" class="w-full h-full object-cover" data-location="New Delhi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADV9FGBv57ziiwvKkXDOeOgNB-luzvQqHIeqEJ3pUe4wcOYGs4pu0VzqnFoONcV-iii0oqtVx5J25WiOJl1dhzGOQY3Kt9RT-BUQKPCRNKiaFX7Y5vLVaQHr7ZdiFX3olNSuBdcAf-fIYJirWyz3Jh4xyprNmaqWyzT4iPnUDFpZYcS-YHAiH6w3CiX1HoNvULPHtDgGiScVQZBdDKbstuTq70IZp-T1oEAXKdwBvsJHzQaa06Zq1LOYrVJwlJWQr9_v9FFDt6upw"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-12 border-t border-white/5">
+<p class="text-slate-600 text-[10px] uppercase font-bold tracking-widest">© 2026 DEVcation Global. All rights reserved.</p>
+<div class="flex gap-8 text-[10px] uppercase font-bold tracking-widest text-slate-600">
+<a class="hover:text-white" href="#">Privacy Policy</a>
+<a class="hover:text-white" href="#">Code of Conduct</a>
+<a class="hover:text-white" href="#">Terms of Entry</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
